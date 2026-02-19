@@ -2,7 +2,7 @@ import { error } from "node:console";
 import { Pokemon } from "../../domain/entities/pokemon.js";
 import {type PokemonRepository } from "../../domain/ports/PokemonRepository.js";
 
-export class pokemonRepository{
+export class GetRandomPokemon{
     constructor(private readonly pokemonRepository: PokemonRepository){};
     
     async execute(): Promise<Pokemon>{
