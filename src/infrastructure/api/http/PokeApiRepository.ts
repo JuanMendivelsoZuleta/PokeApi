@@ -30,7 +30,7 @@ export class PokeApiRepository implements PokemonRepository {
         const randomId = 
         Math.floor(Math.random() * maxPokemon + 1)
 
-        const response = await axios.get(`${this.baseUrl}/${maxPokemon}`)
+        const response = await axios.get(`${this.baseUrl}/${randomId}`)
         
         return this.mapToPokemon(response.data);
     } catch (error) {

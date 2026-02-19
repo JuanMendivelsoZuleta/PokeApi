@@ -11,8 +11,8 @@ export class PokemonController {
     async  getByName(req: Request, res: Response): Promise<void> {
         try {
             const { name } = req.params;
-            if(!name || typeof name !== "string"){
-                res.status(400).json({massage: "Invalid pokemon name"})
+            if(typeof name !== "string"){
+                res.status(400).json({message: "Invalid pokemon name"});
                 return;
             }
             const pokemon = await this.getPokemonByName.execute(name);
