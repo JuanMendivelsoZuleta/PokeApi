@@ -1,10 +1,12 @@
 import express from "express";
+import cors from "cors";
 import { PokemonController } from "./infrastructure/controller/PokemonController.js";
 import { PokeApiRepository } from "./infrastructure/api/http/PokeApiRepository.js";
 import { GetPokemonByName } from "./application/uses-cases/GetPokemonByName.js";
 import { GetRandomPokemon } from "./application/uses-cases/GetRandomPokemon.js";
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 //Infrastructure 
