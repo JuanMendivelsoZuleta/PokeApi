@@ -52,6 +52,7 @@ export class PokeApiRepository implements PokemonRepository {
         height: 0,
         weight: 0,
         types: [],
+        stats: 0,
         image: "",
       }));
     } catch (error) {
@@ -60,6 +61,12 @@ export class PokeApiRepository implements PokemonRepository {
   }
 
   private mapToPokemon(data: any): Pokemon {
+    const stats = {
+      hp: data.stats.find((s: any) => s.stat.name === "hp")?.base_stat || 0,
+      attack: data.stats.find((s: any) => s.stat.name === "attack")?.base_stat || 0,
+      defense: data.stats.find((s: any) => s.stat.name === "defense")?.base_stat || 0,
+      speed: data.stats.find((s: any) => s.stat.name === "speed")?.base_stat || 0,
+    }; 
     return {
       id: data.id,
       name: data.name,
@@ -67,6 +74,7 @@ export class PokeApiRepository implements PokemonRepository {
       weight: data.weight,
       types: data.types.map((t: any) => t.type.name),
       image: data.sprites.front_default,
+      stats,
     };
   }
 }

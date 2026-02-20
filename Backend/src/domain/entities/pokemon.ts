@@ -5,6 +5,12 @@ export class Pokemon {
     public readonly height: number,
     public readonly weight: number,
     public readonly types: string[],
-    public readonly image: string
+    public readonly image: string,
+    public readonly stats:{
+       hp: number,
+       attack: number,
+       defense: number,
+       speed: number
+    }
   ) {}
 }
