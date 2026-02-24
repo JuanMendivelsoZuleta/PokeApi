@@ -6,6 +6,33 @@ import type { PokemonRepository } from "../../../domain/ports/PokemonRepository.
 export class PokeApiRepository implements PokemonRepository {
   private readonly baseUrl = "https://pokeapi.co/api/v2/pokemon";
 
+  async searchByName(type: string): Promise<Pokemon[]> {
+    try {
+      console.log(`🔍 Searching for: ${type}`);
+      // Traemos lista completa (solo nombres)
+      const response = await axios.get(
+        "https://pokeapi.co/api/v2/pokemon?limit=1025"
+      );
+
+      const filtered = response.data.results.filter((pokemon: any) =>
+        pokemon.name.startsWith(type.toLowerCase())
+      );
+
+      console.log(`✅ Found ${filtered.length} matches`);
+
+      // Traemos detalles de cada pokemon encontrado
+      const detailed = await Promise.all(
+        filtered.slice(0, 10).map((p: any) =>
+          axios.get(p.url)
+        )
+      );
+      return detailed.map((res) => this.mapToPokemon(res.data));
+    } catch (error) {
+      console.error("❌ Error in searchByName:", error);
+      return [];
+    }
+  }
+
   async findByName(name: string): Promise<Pokemon | null> {
     try {
       const response = await axios.get(`${this.baseUrl}/${name}`);
@@ -26,13 +53,13 @@ export class PokeApiRepository implements PokemonRepository {
 
   async findRandom(): Promise<Pokemon | null> {
     try {
-        const maxPokemon = 1025;
-        const randomId = 
+      const maxPokemon = 1025;
+      const randomId =
         Math.floor(Math.random() * maxPokemon + 1)
 
-        const response = await axios.get(`${this.baseUrl}/${randomId}`)
-        
-        return this.mapToPokemon(response.data);
+      const response = await axios.get(`${this.baseUrl}/${randomId}`)
+
+      return this.mapToPokemon(response.data);
     } catch (error) {
       return null;
     }
@@ -66,7 +93,7 @@ export class PokeApiRepository implements PokemonRepository {
       attack: data.stats.find((s: any) => s.stat.name === "attack")?.base_stat || 0,
       defense: data.stats.find((s: any) => s.stat.name === "defense")?.base_stat || 0,
       speed: data.stats.find((s: any) => s.stat.name === "speed")?.base_stat || 0,
-    }; 
+    };
     return {
       id: data.id,
       name: data.name,
